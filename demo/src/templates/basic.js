@@ -13,29 +13,23 @@ import {
   TableOfContents,
   ComplexFeedback,
 } from '@newrelic/gatsby-theme-newrelic';
-import GitHubSlugger from 'github-slugger';
-import toString from 'mdast-util-to-string';
 
-const BasicTemplate = ({ data, location }) => {
-  const slugger = useMemo(() => new GitHubSlugger(), []);
+// gatsby-plugin-mdx `tableOfContents` is nested; TableOfContents wants a flat list
+const flattenToc = (items = []) =>
+  items.flatMap((item) => [
+    ...(item.url ? [{ id: item.url.replace(/^#/, ''), text: item.title }] : []),
+    ...flattenToc(item.items),
+  ]);
+
+const BasicTemplate = ({ children, data, location }) => {
   const {
-    mdx: { body, frontmatter, fields, relatedResources, mdxAST },
+    mdx: { frontmatter, fields, relatedResources, tableOfContents },
   } = data;
 
-  const headings = useMemo(() => {
-    return mdxAST.children
-      .filter(
-        (node) =>
-          node.type === 'heading' &&
-          node.depth === 2 &&
-          node.children.length > 0
-      )
-      .map((heading) => {
-        const text = toString(heading);
-
-        return { id: slugger.slug(text), text };
-      });
-  }, [mdxAST, slugger]);
+  const headings = useMemo(
+    () => flattenToc(tableOfContents.items),
+    [tableOfContents]
+  );
 
   return (
     <>
@@ -67,7 +61,7 @@ const BasicTemplate = ({ data, location }) => {
         </h1>
         <Layout.Content>
           <MarkdownContainer>
-            <MDX body={body} />
+            <MDX>{children}</MDX>
           </MarkdownContainer>
         </Layout.Content>
 
@@ -92,15 +86,15 @@ const BasicTemplate = ({ data, location }) => {
 };
 
 BasicTemplate.propTypes = {
+  children: PropTypes.node,
   data: PropTypes.object.isRequired,
   location: PropTypes.object.isRequired,
 };
 
 export const pageQuery = graphql`
-  query ($slug: String!) {
-    mdx(slug: { eq: $slug }) {
-      body
-      mdxAST
+  query ($id: String!) {
+    mdx(id: { eq: $id }) {
+      tableOfContents(maxDepth: 2)
       frontmatter {
         title
       }
