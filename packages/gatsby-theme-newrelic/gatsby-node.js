@@ -18,6 +18,7 @@ const is404Page = (page) =>
   page.internalComponentName === 'Component/404/';
 
 const ANNOUNCEMENTS_DIRECTORY = 'src/announcements';
+const ANNOUNCEMENTS_ALIAS = 'gatsby-theme-newrelic-announcements';
 const DEFAULT_BRANCH = 'main';
 
 exports.onPreInit = (_, themeOptions) => {
@@ -308,8 +309,9 @@ exports.onCreatePage = (helpers, themeOptions) => {
   }
 };
 
-exports.onCreateWebpackConfig = ({ actions, plugins }, themeOptions) => {
+exports.onCreateWebpackConfig = ({ actions, plugins, store }, themeOptions) => {
   const { i18n } = themeOptions;
+  const { program } = store.getState();
 
   actions.setWebpackConfig({
     plugins: [
@@ -324,6 +326,12 @@ exports.onCreateWebpackConfig = ({ actions, plugins }, themeOptions) => {
         path: require.resolve('path-browserify'),
         util: require.resolve('util'),
         stream: require.resolve('stream-browserify'),
+        // Read by src/utils/announcements.js. gatsby-plugin-mdx compiles each
+        // announcement to a component at build time.
+        [ANNOUNCEMENTS_ALIAS]: path.join(
+          program.directory,
+          ANNOUNCEMENTS_DIRECTORY
+        ),
       },
       fallback: {
         fs: false,
