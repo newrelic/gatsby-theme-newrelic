@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { css } from '@emotion/react';
-import { navigate } from '@reach/router';
+import { navigate } from 'gatsby';
 import useTabs from './useTabs';
 import Select from '../Select';
 

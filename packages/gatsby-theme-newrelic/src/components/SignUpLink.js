@@ -2,7 +2,7 @@ import React, { forwardRef } from 'react';
 import PropTypes from 'prop-types';
 import { addPageAction } from '../utils/nrBrowserAgent.js';
 import useLocale from '../hooks/useLocale';
-import { useLocation } from '@reach/router';
+import { useLocation } from '@gatsbyjs/reach-router';
 import { localizePath } from '../utils/localization';
 import Icon from './Icon';
 import { css } from '@emotion/react';

@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import MobileNavModal from './MobileNavModal';
 import usePrevious from '../hooks/usePrevious';
 import useScrollFreeze from '../hooks/useScrollFreeze';
-import { useLocation } from '@reach/router';
+import { useLocation } from '@gatsbyjs/reach-router';
 import { useTransition, config } from 'react-spring';
 
 const MobileNavigation = ({ isOpen, children, onClose }) => {

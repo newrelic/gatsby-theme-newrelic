@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { css } from '@emotion/react';
 import NavLink from './NavLink';
 import TextHighlight from './TextHighlight';
-import { useLocation } from '@reach/router';
+import { useLocation } from '@gatsbyjs/reach-router';
 import usePrevious from '../hooks/usePrevious';
 import useLocale from '../hooks/useLocale';
 import useNavigation from '../hooks/useNavigation';
