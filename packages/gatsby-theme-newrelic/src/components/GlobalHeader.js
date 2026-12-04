@@ -40,7 +40,7 @@ const GlobalHeader = ({ className, activeSite }) => {
     },
   } = useStaticQuery(graphql`
     query GlobalHeaderQuery {
-      allLocale(sort: { fields: [isDefault, locale], order: [DESC, ASC] }) {
+      allLocale(sort: [{ isDefault: DESC }, { locale: ASC }]) {
         nodes {
           locale
           localName
