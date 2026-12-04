@@ -251,7 +251,11 @@ exports.onCreateNode = async (utils, themeOptions) => {
     createNodeField({
       node,
       name: 'fileRelativePath',
-      value: getFileRelativePath(node.fileAbsolutePath, program.directory),
+      // gatsby-plugin-mdx v5 Mdx nodes have no `fileAbsolutePath`
+      value: getFileRelativePath(
+        node.fileAbsolutePath || node.internal.contentFilePath,
+        program.directory
+      ),
     });
   }
 
@@ -388,7 +392,7 @@ const createRelatedResources = async (
 
   if (
     !['Mdx', 'Quickstarts'].includes(node.internal.type) ||
-    node.fileAbsolutePath?.includes(ANNOUNCEMENTS_DIRECTORY)
+    node.internal.contentFilePath?.includes(ANNOUNCEMENTS_DIRECTORY)
   ) {
     return;
   }
