@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { MDXRenderer } from 'gatsby-plugin-mdx';
 import { MDXProvider } from '@mdx-js/react';
 import Button from './Button';
 import MDXCallout from './MDXCallout';
@@ -19,8 +18,9 @@ import Tabs from './Tabs';
 
 const defaultComponents = {
   a: (props) => <MDXLink {...props} displayExternalIcon />,
-  code: MDXCodeBlock,
-  pre: (props) => props.children,
+  // MDX 2 renders fenced code as <pre><code> and inline code as a bare <code>,
+  // so only `pre` maps to a code block.
+  pre: ({ children }) => <MDXCodeBlock {...children.props} />,
   Button,
   ButtonLink: (props) => <Button {...props} as={Link} />,
   Callout: MDXCallout,
@@ -41,16 +41,16 @@ const defaultComponents = {
   TabsPages: Tabs.Pages,
 };
 
-const MDX = ({ body, components }) => {
+const MDX = ({ children, components }) => {
   return (
     <MDXProvider components={{ ...defaultComponents, ...components }}>
-      <MDXRenderer>{body}</MDXRenderer>
+      {children}
     </MDXProvider>
   );
 };
 
 MDX.propTypes = {
-  body: PropTypes.string.isRequired,
+  children: PropTypes.node,
   components: PropTypes.object,
 };
 
