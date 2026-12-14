@@ -23,7 +23,7 @@
     "path-to-regexp": "^0.1.13",
     "immutable": "^3.8.4",
     "**/nx/axios": "^1.20.0",
-    "cross-spawn": "^7.0.5",
+    "cross-spawn": "^7.1.1",
     "form-data": "^4.0.4",
     "serialize-javascript": "^7.0.5",
     "**/react-use/js-cookie": "^3.0.8",
@@ -38,7 +38,17 @@
     "**/recursive-readdir/minimatch": "^3.1.5",
     "**/lerna/minimatch": "^3.1.5",
     "**/nx/smol-toml": "^1.9.1",
-    "**/lerna/tar": "^7.5.22"
+    "**/lerna/tar": "^7.5.22",
+    "**/nx/follow-redirects": "^1.16.2",
+    "**/nx/brace-expansion": "^5.0.12",
+    "**/gatsby-plugin-sharp/sharp": "^0.35.5",
+    "**/gatsby-transformer-sharp/sharp": "^0.35.5",
+    "**/gatsby-sharp/sharp": "^0.35.5",
+    "**/gatsby/uuid": "^11.1.1",
+    "**/node-notifier/uuid": "^11.1.1",
+    "**/gatsby/webpack-dev-middleware": "^7.4.6",
+    "**/@npmcli/map-workspaces/glob": "^14.0.6",
+    "css-what": "^8.1.0"
   },
   "devDependencies": {
     "@newrelic/eslint-plugin-newrelic": "^0.3.1",
