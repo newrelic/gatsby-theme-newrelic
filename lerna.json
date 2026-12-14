@@ -1,6 +1,6 @@
 {
   "packages": ["packages/*"],
-  "version": "9.18.1",
+  "version": "9.18.2",
   "npmClient": "yarn",
   "useNx": true,
   "ignoreChanges": ["README.md"],

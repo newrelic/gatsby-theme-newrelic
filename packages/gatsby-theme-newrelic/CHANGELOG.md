@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [9.18.2](https://github.com/newrelic/gatsby-theme-newrelic/compare/v9.18.1...v9.18.2) (2026-12-14)
+
+### Bug Fixes
+
+- export NR_SITES from constants so it is no longer undefined ([34990f1](https://github.com/newrelic/gatsby-theme-newrelic/commit/34990f1333101ff62f3fa85f90bc00718b0f3fc8)), closes [#1097](https://github.com/newrelic/gatsby-theme-newrelic/issues/1097)
+- resolve Dependabot vulnerabilities in dependencies ([1801a00](https://github.com/newrelic/gatsby-theme-newrelic/commit/1801a0053c19c02027d9a6a0bfb2673b22401876))
+
 ## [9.18.1](https://github.com/newrelic/gatsby-theme-newrelic/compare/v9.18.0...v9.18.1) (2026-08-17)
 
 ### Bug Fixes

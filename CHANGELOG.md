@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [9.18.2](https://github.com/newrelic/gatsby-theme-newrelic/compare/v9.18.1...v9.18.2) (2026-12-14)
+
+### Bug Fixes
+
+- bump lerna to 9.0.7 instead of forcing nx, pin smol-toml and handlebars ([a6df5ab](https://github.com/newrelic/gatsby-theme-newrelic/commit/a6df5ab8ddc6d192dd6ca382caaee4622d9276e9))
+- **ci,nvmrc:** pin node-version to 24 — consistent with .nvmrc and adjacent repos ([2235b35](https://github.com/newrelic/gatsby-theme-newrelic/commit/2235b35cff230730ef919617c61ed553046e27dc))
+- correct demo netlify.toml filename typo ([4d59c3a](https://github.com/newrelic/gatsby-theme-newrelic/commit/4d59c3aa5c001dbec7bb0424e0e557044745871a))
+- export NR_SITES from constants so it is no longer undefined ([34990f1](https://github.com/newrelic/gatsby-theme-newrelic/commit/34990f1333101ff62f3fa85f90bc00718b0f3fc8)), closes [#1097](https://github.com/newrelic/gatsby-theme-newrelic/issues/1097)
+- resolve Dependabot vulnerabilities in dependencies ([1801a00](https://github.com/newrelic/gatsby-theme-newrelic/commit/1801a0053c19c02027d9a6a0bfb2673b22401876))
+- **security:** update .nvmrc to Node 22 (CVE-2026-111497, NR-15639) ([70d9558](https://github.com/newrelic/gatsby-theme-newrelic/commit/70d9558b5f4d9a2ff42ea8f4938541ffda8474de))
+
 ## [9.18.1](https://github.com/newrelic/gatsby-theme-newrelic/compare/v9.18.0...v9.18.1) (2026-08-17)
 
 ### Bug Fixes
