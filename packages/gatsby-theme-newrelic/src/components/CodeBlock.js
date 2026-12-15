@@ -64,7 +64,8 @@ const CodeBlock = ({
   scope,
   containerId,
 }) => {
-  children = children.trim();
+  // an empty fence has no children in MDX 2
+  children = (children ?? '').trim();
 
   if (isJSLang()) {
     language = 'jsx';
