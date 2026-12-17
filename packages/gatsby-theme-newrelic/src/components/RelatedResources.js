@@ -7,7 +7,7 @@ import Tag from './Tag';
 import Icon from './Icon';
 import Link from './Link';
 import useThemeTranslation from '../hooks/useThemeTranslation';
-import { useLocation } from '@reach/router';
+import { useLocation } from '@gatsbyjs/reach-router';
 
 const isRelative = (url) => url.startsWith('/');
 

@@ -4,7 +4,7 @@ import {
   createMemorySource,
   createHistory,
   LocationProvider,
-} from '@reach/router';
+} from '@gatsbyjs/reach-router';
 import Collapser from '../Collapser';
 
 let history = createHistory(window);

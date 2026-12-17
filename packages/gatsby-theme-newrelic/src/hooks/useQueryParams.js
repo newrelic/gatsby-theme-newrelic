@@ -1,5 +1,6 @@
 import { useCallback, useMemo } from 'react';
-import { useLocation, navigate } from '@reach/router';
+import { navigate } from 'gatsby';
+import { useLocation } from '@gatsbyjs/reach-router';
 
 const toQueryString = (queryParams) =>
   Array.from(queryParams.keys()).length ? `?${queryParams}` : '';
