@@ -118,5 +118,6 @@ jobs:
             echo "::error::'$VERSION' is not a prerelease version (expected e.g. 10.0.0-next.0)"
             exit 1
           fi
-          npm version "$VERSION" --no-git-tag-version
+          # npm version would reify the whole workspace's dependency tree
+          node -e 'const f="./package.json", p=require(f); p.version=process.env.VERSION; require("fs").writeFileSync(f, JSON.stringify(p, null, 2) + "\n")'
           npm publish --tag next
