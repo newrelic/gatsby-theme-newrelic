@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import Button from './Button';
 import Link from './Link';
 import { useStaticQuery, graphql } from 'gatsby';
-import { useLocation } from '@reach/router';
+import { useLocation } from '@gatsbyjs/reach-router';
 import UAParser from 'ua-parser-js';
 
 const generatePageContextMarkdown = ({ pageUrl }) => {

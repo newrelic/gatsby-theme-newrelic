@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
-import { navigate } from '@reach/router';
+import { navigate } from 'gatsby';
 import { css } from '@emotion/react';
 
 import useKeyPress from '../hooks/useKeyPress';

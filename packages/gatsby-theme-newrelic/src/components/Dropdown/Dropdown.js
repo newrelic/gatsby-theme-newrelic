@@ -20,7 +20,10 @@ const Dropdown = ({ align, children, className, closeOnClick = true }) => {
   );
 
   useEffect(() => {
-    const hide = () => setOpen(false);
+    // React 18 runs this effect while the click that opened the menu is still
+    // bubbling, so that click would reach `hide` and close the menu at once.
+    const openingClick = window.event;
+    const hide = (event) => event !== openingClick && setOpen(false);
 
     if (closeOnClick && open) {
       document.addEventListener('click', hide);

@@ -26,7 +26,8 @@ import {
   useLocale,
   localeToSearchLanguage,
 } from '@newrelic/gatsby-theme-newrelic';
-import { useLocation, navigate } from '@reach/router';
+import { navigate } from 'gatsby';
+import { useLocation } from '@gatsbyjs/reach-router';
 
 const LIMIT = 5;
 // The API caps a single source at 100 fetched results, so pages past 100/LIMIT

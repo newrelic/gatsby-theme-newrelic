@@ -33,13 +33,17 @@ const addFileRelativePath = ({ page, store }) => {
   }
 
   const { program } = store.getState();
+  // gatsby-plugin-mdx v5 templates look like `template.js?__contentFilePath=/abs/page.mdx`
+  const [componentPath, contentFilePath] = page.componentPath.split(
+    '?__contentFilePath='
+  );
 
   return {
     ...page,
     context: {
       ...page.context,
       fileRelativePath: getFileRelativePath(
-        page.componentPath,
+        contentFilePath || componentPath,
         program.directory
       ),
     },

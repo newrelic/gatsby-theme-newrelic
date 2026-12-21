@@ -6,7 +6,7 @@ import {
   LocationProvider,
   createHistory,
   createMemorySource,
-} from '@reach/router';
+} from '@gatsbyjs/reach-router';
 import LocaleProvider from '../components/LocaleProvider';
 import { QueryClient, QueryClientProvider } from 'react-query';
 import translations from '../i18n/translations/en.json';

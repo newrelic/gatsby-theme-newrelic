@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { Children } from 'react';
 import PropTypes from 'prop-types';
 import { css } from '@emotion/react';
 import WalkthroughStep from './WalkthroughStep';
 
 const Walkthrough = ({ className, children }) => {
-  const numberedSteps = children.map((child, idx) => {
+  // a single step is not an array
+  const numberedSteps = Children.toArray(children).map((child, idx) => {
     return { ...child, props: { ...child.props, number: idx + 1 } };
   });
 
