@@ -4,8 +4,8 @@ import Icon from './Icon';
 import { createLocalStorageStateHook } from 'use-local-storage-state';
 import { graphql, useStaticQuery } from 'gatsby';
 import { MDXProvider } from '@mdx-js/react';
-import { MDXRenderer } from 'gatsby-plugin-mdx';
 import { STORAGE_KEYS } from '../utils/constants';
+import getAnnouncementContent from '../utils/announcements';
 import { parseISO, endOfDay, isBefore, isAfter } from 'date-fns';
 import useHasMounted from '../hooks/useHasMounted';
 
@@ -30,7 +30,7 @@ const createContentHash = (announcement) => {
 
   return btoa(
     [
-      announcement.slug,
+      announcement.parent.name,
       announcement.frontmatter.startDate,
       announcement.frontmatter.endDate,
     ].join(':')
@@ -45,12 +45,17 @@ const AnnouncementBanner = () => {
   const { allMdx } = useStaticQuery(graphql`
     query {
       allMdx(
-        sort: { fields: [frontmatter___startDate] }
-        filter: { fileAbsolutePath: { regex: "/src/announcements/" } }
+        sort: { frontmatter: { startDate: ASC } }
+        filter: {
+          internal: { contentFilePath: { regex: "/src/announcements/" } }
+        }
       ) {
         nodes {
-          slug
-          body
+          parent {
+            ... on File {
+              name
+            }
+          }
           frontmatter {
             startDate(formatString: "YYYY-MM-DD")
             endDate(formatString: "YYYY-MM-DD")
@@ -62,6 +67,9 @@ const AnnouncementBanner = () => {
 
   const announcement = findCurrentAnnouncement(allMdx.nodes);
   const announcementId = announcement ? createContentHash(announcement) : null;
+  const Content = announcement
+    ? getAnnouncementContent(announcement.parent.name)
+    : null;
 
   const [lastAnnouncementDismissed, setLastAnnouncementDismissed] =
     useLastAnnouncementDismissed(null);
@@ -76,7 +84,7 @@ const AnnouncementBanner = () => {
     return null;
   }
 
-  return announcement && visible ? (
+  return Content && visible ? (
     <Banner
       data-swiftype-index={false}
       visible={visible}
@@ -86,7 +94,7 @@ const AnnouncementBanner = () => {
       }}
     >
       <MDXProvider components={components}>
-        <MDXRenderer>{announcement.body}</MDXRenderer>
+        <Content />
       </MDXProvider>
     </Banner>
   ) : null;

@@ -124,20 +124,21 @@ websites](https://opensource.newrelic.com).
 
 ## Installation
 
-`gatsby-theme-newrelic` uses [Emotion](https://emotion.sh) for styling and
-depends on its packages. To install this package, add the
-`@newrelic/gatsby-theme-newrelic` package and required Emotion packages.
+`gatsby-theme-newrelic` requires Gatsby 5, React 18 and `gatsby-plugin-mdx` 5
+(MDX 2). It uses [Emotion](https://emotion.sh) for styling and depends on its
+packages. To install this package, add the `@newrelic/gatsby-theme-newrelic`
+package and its peer dependencies.
 
 npm:
 
 ```sh
-npm install @newrelic/gatsby-theme-newrelic @emotion/core @emotion/styled @mdx-js/mdx @mdx-js/react @splitsoftware/splitio-react gatsby-plugin-mdx
+npm install @newrelic/gatsby-theme-newrelic gatsby react react-dom react-helmet @emotion/react @emotion/styled @mdx-js/react @splitsoftware/splitio-react gatsby-plugin-mdx
 ```
 
 yarn:
 
 ```sh
-yarn add @newrelic/gatsby-theme-newrelic @emotion/core @emotion/styled @mdx-js/mdx @mdx-js/react @splitsoftware/splitio-react gatsby-plugin-mdx
+yarn add @newrelic/gatsby-theme-newrelic gatsby react react-dom react-helmet @emotion/react @emotion/styled @mdx-js/react @splitsoftware/splitio-react gatsby-plugin-mdx
 ```
 
 ## Environment variables
@@ -1670,7 +1671,7 @@ MDX
 
 ```jsx
 <MarkdownContainer>
-  <MDX body={body} />
+  <MDX>{children}</MDX>
 </MarkdownContainer>
 ```
 
@@ -1693,7 +1694,7 @@ import { MDX } from '@newrelic/gatsby-theme-newrelic';
 
 | Prop         | Type   | Required | Default | Description                                                                                                                                                                        |
 | ------------ | ------ | -------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `body`       | string | yes      |         | The compiled MDX string to be rendered for the page. This is usually the `body` property on an `MDX` node in Gatsby.                                                               |
+| `children`   | node   | yes      |         | The MDX content to render. With `gatsby-plugin-mdx` v5 this is the `children` prop passed to the page template.                                                                    |
 | `components` | object | no       |         | Provides [shortcodes](https://www.gatsbyjs.com/plugins/gatsby-plugin-mdx/#shortcodes) for MDX documents. Use this to add additional components or override the default components. |
 
 #### Using `MDX`
@@ -1722,8 +1723,7 @@ set of available shortcodes mapped to built-in elements (such as `a`), see the
 The following shortcodes are available by default:
 
 - `a`
-- `code`
-- `pre`
+- `pre` (fenced code blocks, rendered with [`MDXCodeBlock`](#mdxcodeblock))
 - `table`
 - [`Button`](#button)
 - [`ButtonLink`](#button)
@@ -1738,9 +1738,12 @@ The following shortcodes are available by default:
 **Example**
 
 ```jsx
-<MarkdownContainer>
-  <MDX body={body} />
-</MarkdownContainer>
+// A page template created with `template.js?__contentFilePath=...`
+const Template = ({ children }) => (
+  <MarkdownContainer>
+    <MDX>{children}</MDX>
+  </MarkdownContainer>
+);
 ```
 
 Overriding components
@@ -1751,7 +1754,7 @@ const components = {
 };
 
 <MarkdownContainer>
-  <MDX body={body} components={components} />;
+  <MDX components={components}>{children}</MDX>
 </MarkdownContainer>;
 ```
 
@@ -1785,24 +1788,19 @@ whenver the language is specified as a shell language (`sh`, `shell`, or
 **Usage with MDXProvider**
 
 ```js
-import { MDXRenderer } from 'gatsby-plugin-mdx';
 import { MDXProvider } from '@mdx-js/react';
 import { MDXCodeBlock } from '@newrelic/gatsby-theme-newrelic';
 
 const components = {
   // ...
 
-  code: MDXCodeBlock,
-
-  // This is also recommended to avoid nesting a `pre` inside of a `pre` when
-  // rendering fenced code blocks
-  pre: (props) => props.children,
+  // MDX 2 renders fenced code blocks as <pre><code>. Inline code is rendered
+  // with `code`, so map `pre` instead of `code`.
+  pre: ({ children }) => <MDXCodeBlock {...children.props} />,
 };
 
 const Markdown = ({ children }) => (
-  <MDXProvider components={components}>
-    <MDXRenderer>{children}</MDXRenderer>
-  </MDXProvider>
+  <MDXProvider components={components}>{children}</MDXProvider>
 );
 
 export default Markdown;
@@ -1811,7 +1809,24 @@ export default Markdown;
 **Using with fenced code blocks**
 
 The `MDXCodeBlock` maps options from a fenced code block to the `CodeBlock`
-component. The following options are available for fenced code blocks when using
+component. MDX 2 does not pass these options to components on its own, so add
+the theme's rehype plugin to `gatsby-plugin-mdx`:
+
+```js
+// gatsby-config.js
+{
+  resolve: 'gatsby-plugin-mdx',
+  options: {
+    mdxOptions: {
+      rehypePlugins: [
+        require('@newrelic/gatsby-theme-newrelic/gatsby/rehype-code-meta'),
+      ],
+    },
+  },
+}
+```
+
+The following options are available for fenced code blocks when using
 this component.
 
 - `language`: Use a language identifier to enable syntax highlighting for the
@@ -3456,6 +3471,9 @@ Announcements can be added by creating `.mdx` files in the `src/announcements`
 directory. The first announcement that matches the current date will be shown.
 Because announcements use `mdx` under the hood, you **must** ensure that
 `gatsby-plugin-mdx` is installed and configured.
+
+Every announcement file is compiled to a component at build time and included
+in the site's JavaScript, so delete announcements once they have ended.
 
 **NOTE:** If the `src/announcements` directory does not exist, the theme will
 create it automatically.

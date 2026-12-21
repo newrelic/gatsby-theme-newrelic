@@ -133,8 +133,14 @@ module.exports = {
     {
       resolve: 'gatsby-plugin-mdx',
       options: {
-        remarkPlugins: [require('remark-math')],
-        rehypePlugins: [require('rehype-katex')],
+        mdxOptions: {
+          // remark-math and rehype-katex are ESM-only; Node 22.12+ can require() them
+          remarkPlugins: [require('remark-math').default],
+          rehypePlugins: [
+            require('rehype-katex').default,
+            require('@newrelic/gatsby-theme-newrelic/gatsby/rehype-code-meta'),
+          ],
+        },
         gatsbyRemarkPlugins: [
           {
             resolve: 'gatsby-remark-images',

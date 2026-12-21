@@ -4,7 +4,7 @@ import useMedia from 'use-media';
 import path from 'path';
 import { css } from '@emotion/react';
 import { graphql, useStaticQuery } from 'gatsby';
-import { useLocation } from '@reach/router';
+import { useLocation } from '@gatsbyjs/reach-router';
 
 import AnnouncementBanner from './AnnouncementBanner';
 import DarkModeToggle from './DarkModeToggle';
@@ -40,7 +40,7 @@ const GlobalHeader = ({ className, activeSite }) => {
     },
   } = useStaticQuery(graphql`
     query GlobalHeaderQuery {
-      allLocale(sort: { fields: [isDefault, locale], order: [DESC, ASC] }) {
+      allLocale(sort: [{ isDefault: DESC }, { locale: ASC }]) {
         nodes {
           locale
           localName

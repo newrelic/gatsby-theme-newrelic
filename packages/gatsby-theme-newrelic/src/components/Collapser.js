@@ -10,7 +10,7 @@ import useKeyPress from '../hooks/useKeyPress';
 import useQueryParams from '../hooks/useQueryParams';
 import useClipboard from '../hooks/useClipboard';
 
-import { useLocation } from '@reach/router';
+import { useLocation } from '@gatsbyjs/reach-router';
 
 const ResizeObserver = global.ResizeObserver || class ResizeObserver {};
 

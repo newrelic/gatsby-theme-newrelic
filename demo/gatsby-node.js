@@ -1,4 +1,15 @@
 const path = require('path');
+const { createFilePath } = require('gatsby-source-filesystem');
+
+exports.onCreateNode = ({ node, getNode, actions }) => {
+  if (node.internal.type === 'Mdx') {
+    actions.createNodeField({
+      node,
+      name: 'slug',
+      value: createFilePath({ node, getNode }),
+    });
+  }
+};
 
 exports.createPages = async ({ actions, graphql, reporter }) => {
   const { createPage } = actions;
@@ -11,11 +22,17 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
           isDefault
         }
       }
-      allMdx(filter: { fileAbsolutePath: { regex: "/src/content/" } }) {
+      allMdx(
+        filter: { internal: { contentFilePath: { regex: "/src/content/" } } }
+      ) {
         nodes {
-          slug
+          id
           fields {
+            slug
             fileRelativePath
+          }
+          internal {
+            contentFilePath
           }
         }
       }
@@ -35,15 +52,19 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
 
   allMdx.nodes.forEach((node) => {
     const {
-      slug,
-      fields: { fileRelativePath },
+      id,
+      fields: { slug, fileRelativePath },
+      internal: { contentFilePath },
     } = node;
+    const component = `${path.resolve(
+      'src/templates/basic.js'
+    )}?__contentFilePath=${contentFilePath}`;
 
     createPage({
       path: slug,
-      component: path.resolve('src/templates/basic.js'),
+      component,
       context: {
-        slug,
+        id,
         fileRelativePath,
       },
     });
@@ -51,9 +72,9 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
     additionalLocales.forEach(({ locale }) => {
       createPage({
         path: path.join(`/${locale}`, slug),
-        component: path.resolve('src/templates/basic.js'),
+        component,
         context: {
-          slug,
+          id,
           fileRelativePath,
         },
       });
