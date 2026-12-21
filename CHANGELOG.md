@@ -3,6 +3,43 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [10.0.0](https://github.com/newrelic/gatsby-theme-newrelic/compare/v9.18.2...v10.0.0) (2026-12-21)
+
+### Bug Fixes
+
+- **demo:** move the MDX template component out of the template file ([e368e3b](https://github.com/newrelic/gatsby-theme-newrelic/commit/e368e3bb9b347ebac86c5e06d71d2bce0ff64e6c))
+- keep Dropdown open after the click that opens it ([d82fdba](https://github.com/newrelic/gatsby-theme-newrelic/commit/d82fdba34427d8540519da08d3dafdec4da1d5b3))
+- read MDX file paths from internal.contentFilePath ([c0eb597](https://github.com/newrelic/gatsby-theme-newrelic/commit/c0eb597ea9329480d302e61bd966988d143cafbc))
+- render a Walkthrough with a single step ([9ef4f1e](https://github.com/newrelic/gatsby-theme-newrelic/commit/9ef4f1eaa7254bb4448c35dd917fd4c7b13d4544))
+- render an empty code block ([7ffff5a](https://github.com/newrelic/gatsby-theme-newrelic/commit/7ffff5ac0f4e8a271a64e65980e8cc8383420ac9))
+- render Portal content only after hydration ([7a16e32](https://github.com/newrelic/gatsby-theme-newrelic/commit/7a16e326c977b63136f04f2bcee041681c23d7c4)), closes [#418](https://github.com/newrelic/gatsby-theme-newrelic/issues/418) [#423](https://github.com/newrelic/gatsby-theme-newrelic/issues/423)
+
+- feat!: compile announcements at build time ([74a8486](https://github.com/newrelic/gatsby-theme-newrelic/commit/74a84865177b5e2fddfa6d4ad0288d3ca955433f))
+- feat!: render MDX children with MDX 2 component mappings ([d1fb1d6](https://github.com/newrelic/gatsby-theme-newrelic/commit/d1fb1d6a9c845f1d3b45cda0054e247ebd9a8fb6))
+- chore(deps)!: require Gatsby 5, React 18 and gatsby-plugin-mdx 5 ([4a15ef0](https://github.com/newrelic/gatsby-theme-newrelic/commit/4a15ef014fd850b3cdb9a238d5539d4ace91a902))
+
+### BREAKING CHANGES
+
+- only `.mdx` files directly inside `src/announcements` are
+  used (not subdirectories). Every one of them is bundled into the
+  site's JavaScript (expired ones included), so delete announcements once
+  they end.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+- `<MDX body={body} />` is now `<MDX>{children}</MDX>`.
+  The `code` default mapping is replaced by `pre`. Sites must add
+  `@newrelic/gatsby-theme-newrelic/gatsby/rehype-code-meta` to
+  gatsby-plugin-mdx `mdxOptions.rehypePlugins` to keep code fence options.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+- the theme requires gatsby ^5, react/react-dom ^18,
+  @mdx-js/react ^2 and gatsby-plugin-mdx ^5. Gatsby 3/4 and MDX 1 are no
+  longer supported.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
 ## [9.18.2](https://github.com/newrelic/gatsby-theme-newrelic/compare/v9.18.1...v9.18.2) (2026-12-14)
 
 ### Bug Fixes
